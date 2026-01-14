@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Temperature Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #121820;
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        h1 {
+            color: #ffc107;
+            margin-bottom: 20px;
+        }
+        .converter {
+            background: #1f2733;
+            padding: 25px 30px;
+            border-radius: 12px;
+            width: 320px;
+            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+        }
+        label {
+            display: block;
+            margin: 12px 0 8px 0;
+            font-weight: 600;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+        }
+        .options {
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-around;
+        }
+        .options label {
+            font-weight: normal;
+            cursor: pointer;
+        }
+        button {
+            background-color: #ffc107;
+            color: #121820;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #e6ac00;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            min-height: 24px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Temperature Converter</h1>
+
+    <div class="converter">
+        <label for="tempInput">Enter Temperature:</label>
+        <input type="number" id="tempInput" placeholder="e.g. 25" />
+
+        <div class="options">
+            <label><input type="radio" name="unit" value="celsius" checked /> Celsius (°C)</label>
+            <label><input type="radio" name="unit" value="fahrenheit" /> Fahrenheit (°F)</label>
+        </div>
+
+        <button id="convertBtn">Convert</button>
+
+        <div class="result" id="resultArea"></div>
+    </div>
+
+    <script>
+        const tempInput = document.getElementById("tempInput");
+        const convertBtn = document.getElementById("convertBtn");
+        const resultArea = document.getElementById("resultArea");
+
+        convertBtn.addEventListener("click", () => {
+            const tempValue = parseFloat(tempInput.value);
+            if (isNaN(tempValue)) {
+                resultArea.textContent = "❌ Please enter a valid number!";
+                return;
+            }
+
+            const unit = document.querySelector('input[name="unit"]:checked').value;
+
+            let celsius, fahrenheit;
+
+            if (unit === "celsius") {
+                celsius = tempValue;
+                fahrenheit = (tempValue * 9/5) + 32;
+            } else {
+                fahrenheit = tempValue;
+                celsius = (tempValue - 32) * 5/9;
+            }
+
+            resultArea.innerHTML = `
+                ${celsius.toFixed(2)} °C<br />
+                ${fahrenheit.toFixed(2)} °F
+            `;
+        });
+    </script>
+</body>
+</html>
